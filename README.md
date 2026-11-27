@@ -21,4 +21,10 @@ curl -X POST http://localhost:5080/api/customers/alice/orders/ORDER_ID/cancel
 curl http://localhost:5080/api/customers/alice/orders
 ```
 
+Choose either `cancel` or `finalize` for the reserved order.
+
+```sh
+curl -X POST http://localhost:5080/api/customers/alice/orders/ORDER_ID/finalize
+```
+
 Use a new idempotency key for each new order.
