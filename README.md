@@ -8,20 +8,17 @@ docker compose up --build -d
 
 ## Try an order
 
-Run in Bash with `curl` and `jq`. The calls check capacity, reserve a VM, read the order, cancel it, and show the order history.
+```sh
+curl 'http://localhost:5080/api/capacity?region=tehran'
 
-```bash
-api=http://localhost:5080/api
-orders="$api/customers/alice/orders"
+curl http://localhost:5080/api/customers/alice/orders \
+  -H 'Idempotency-Key: demo-1' \
+  --json '{"region":"tehran","item":{"cpu":2,"ramMiB":1024,"storageGiB":20,"publicIpCount":1}}'
 
-curl -fsS --retry 20 --retry-connrefused --retry-delay 2 "$api/capacity?region=tehran" | jq .
-id=$(curl -fsS "$orders" \
-  -H "Idempotency-Key: demo-$(date +%s)-$$" \
-  --json '{"region":"tehran","item":{"cpu":2,"ramMiB":1024,"storageGiB":20,"publicIpCount":1}}' |
-  jq -er '.data.id')
-curl -fsS "$orders/$id" | jq .
-curl -fsS -X POST "$orders/$id/cancel" | jq .
-curl -fsS "$orders" | jq .
+# Replace ORDER_ID with data.id from the response above.
+curl http://localhost:5080/api/customers/alice/orders/ORDER_ID
+curl -X POST http://localhost:5080/api/customers/alice/orders/ORDER_ID/cancel
+curl http://localhost:5080/api/customers/alice/orders
 ```
 
-Use `/finalize` in the transition call to keep the VM resources allocated.
+Use a new idempotency key for each new order.
