@@ -1,0 +1,52 @@
+name: cloud-capacity
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:-CapacityDemo!2026}"
+    ports:
+      - "127.0.0.1:14333:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -b -Q 'SELECT 1'"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  customer-limits:
+    build:
+      context: .
+      args:
+        SERVICE: CustomerLimits
+    entrypoint: ["dotnet", "CloudCapacity.CustomerLimits.Api.dll"]
+    environment:
+      Urls: http://+:8080
+    ports:
+      - "127.0.0.1:5081:8080"
+  order-management:
+    build:
+      context: .
+      args:
+        SERVICE: OrderManagement
+    entrypoint: ["dotnet", "CloudCapacity.OrderManagement.Api.dll"]
+    environment:
+      Urls: http://+:8080
+      ConnectionStrings__Orders: "Server=sqlserver;Database=CloudCapacityOrders;User ID=sa;Password=${MSSQL_SA_PASSWORD:-CapacityDemo!2026};TrustServerCertificate=True;Connect Timeout=3;Max Pool Size=40"
+      CustomerLimits__BaseUrl: http://customer-limits:8080/
+      CustomerLimits__CacheSeconds: "${LIMITS_CACHE_SECONDS:-30}"
+      Reservation__HoldSeconds: "${RESERVATION_SECONDS:-600}"
+      Reservation__SweepSeconds: "${SWEEP_SECONDS:-5}"
+      Reservation__WorkerEnabled: "${WORKER_ENABLED:-true}"
+    ports:
+      - "127.0.0.1:5080:8080"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      customer-limits:
+        condition: service_started
+
+volumes:
+  sqlserver-data:

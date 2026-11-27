@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CloudCapacity.OrderManagement.Api/CloudCapacity.OrderManagement.Api.csproj" />
+    <Project Path="src/CloudCapacity.OrderManagement.Core/CloudCapacity.OrderManagement.Core.csproj" />
+    <Project Path="src/CloudCapacity.OrderManagement.DAL.EF/CloudCapacity.OrderManagement.DAL.EF.csproj" />
+    <Project Path="src/CloudCapacity.OrderManagement.Service/CloudCapacity.OrderManagement.Service.csproj" />
+    <Project Path="src/CloudCapacity.CustomerLimits.Api/CloudCapacity.CustomerLimits.Api.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/CloudCapacity.UnitTests/CloudCapacity.UnitTests.csproj" />
+  </Folder>
+</Solution>
