@@ -38,8 +38,8 @@ namespace CloudCapacity.OrderManagement.DAL.EF.Data.Migrations
                         .HasColumnType("nvarchar(32)");
 
                     b.Property<byte[]>("RowVersion")
-                        .IsRequired()
                         .IsConcurrencyToken()
+                        .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
@@ -91,8 +91,8 @@ namespace CloudCapacity.OrderManagement.DAL.EF.Data.Migrations
                         .HasColumnType("bigint");
 
                     b.Property<byte[]>("RowVersion")
-                        .IsRequired()
                         .IsConcurrencyToken()
+                        .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
@@ -521,13 +521,9 @@ namespace CloudCapacity.OrderManagement.DAL.EF.Data.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("nvarchar(32)");
 
-                    b.Property<string>("RejectionCode")
-                        .HasMaxLength(48)
-                        .HasColumnType("nvarchar(48)");
-
                     b.Property<byte[]>("RowVersion")
-                        .IsRequired()
                         .IsConcurrencyToken()
+                        .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 

@@ -13,7 +13,6 @@ public sealed class OrderEntityTypeConfiguration : IEntityTypeConfiguration<Orde
         builder.Property(order => order.IdempotencyKey).HasMaxLength(128);
         builder.Property(order => order.Region).HasMaxLength(32);
         builder.Property<byte[]>("RowVersion").IsRequired().IsRowVersion();
-        builder.Property(order => order.RejectionCode).HasMaxLength(48);
         builder.Property(order => order.Status).HasConversion<string>().HasMaxLength(16);
         builder.HasIndex(order => new { order.CustomerId, order.IdempotencyKey }).IsUnique();
         builder.HasIndex(order => new { order.CustomerId, order.CreatedAt, order.Id });

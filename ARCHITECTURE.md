@@ -19,7 +19,7 @@ Order Management handles capacity queries and the reservation lifecycle. Custome
 
 ## Reservation and consistency
 
-- **Reserve.** Check regional stock and customer quota, then place a hold for ten minutes by default. A rejected request leaves capacity and history unchanged. A valid retry with the same customer and a committed idempotency key returns the existing order.
+- **Reserve.** Check regional stock and customer quota, then place a hold for ten minutes by default. Order history includes requests that successfully reserved capacity. If capacity or quota is insufficient, the API returns an error and keeps no order record. A retry after such an error checks stock and quota again. A valid retry with the same customer and a committed idempotency key returns the existing order.
 - **Finalize.** Move a live hold from reserved to allocated. The VM resources stay assigned to the order.
 - **Cancel or expire.** Return the resources, including any public IPs, to the original region. The worker checks persisted UTC deadlines every five seconds by default and processes overdue holds after restart. A late finalize call expires the hold and returns `ORDER_STATE_CONFLICT`.
 

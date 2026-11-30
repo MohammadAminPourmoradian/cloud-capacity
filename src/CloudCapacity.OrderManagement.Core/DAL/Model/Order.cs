@@ -26,7 +26,6 @@ public sealed class Order
     public DateTimeOffset CreatedAt { get; private set; }
     public DateTimeOffset UpdatedAt { get; private set; }
     public DateTimeOffset? ExpiresAt { get; private set; }
-    public string? RejectionCode { get; private set; }
     public List<OrderItem> Items { get; private set; } = [];
 
     public void Reserve(DateTimeOffset now, TimeSpan duration)
@@ -34,12 +33,6 @@ public sealed class Order
         Status = OrderStatus.Reserved;
         ExpiresAt = now.Add(duration);
         UpdatedAt = now;
-    }
-
-    public void Reject(string reason)
-    {
-        Status = OrderStatus.Rejected;
-        RejectionCode = reason;
     }
 
     public void Complete(OrderStatus status, DateTimeOffset now)

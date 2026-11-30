@@ -14,7 +14,6 @@ public sealed class OrderCommandRes : ServiceResponse
     public DateTimeOffset CreatedAt { get; private init; }
     public DateTimeOffset UpdatedAt { get; private init; }
     public DateTimeOffset? ExpiresAt { get; private init; }
-    public string? RejectionCode { get; private init; }
     public List<OrderItemRes> Items { get; private init; } = [];
 
     public static OrderCommandRes Success(Order order) => new()
@@ -26,9 +25,8 @@ public sealed class OrderCommandRes : ServiceResponse
         CreatedAt = order.CreatedAt,
         UpdatedAt = order.UpdatedAt,
         ExpiresAt = order.ExpiresAt,
-        RejectionCode = order.RejectionCode,
         Items = order.Items.OrderBy(item => item.Position)
-            .Select(item => new OrderItemRes(item.LegacyRegion, item.Cpu, item.RamMiB, item.StorageGiB,
+            .Select(item => new OrderItemRes(item.Cpu, item.RamMiB, item.StorageGiB,
                 item.PublicIpCount, item.PublicIps.ToList())).ToList()
     };
 
@@ -38,5 +36,4 @@ public sealed class OrderCommandRes : ServiceResponse
     };
 }
 
-public sealed record OrderItemRes(
-     string? Region, int Cpu, int RamMiB, int StorageGiB, int PublicIpCount, List<string> PublicIps);
+public sealed record OrderItemRes(int Cpu, int RamMiB, int StorageGiB, int PublicIpCount, List<string> PublicIps);
